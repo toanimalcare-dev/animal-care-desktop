@@ -1,4 +1,3 @@
-
 name: Build Animal Care Windows Software
 
 on:
@@ -26,13 +25,15 @@ jobs:
       - name: Install Dependencies
         run: npm install
 
-      - name: Build Windows EXE
+      - name: Build Windows Installer
         run: npm run dist
 
       - name: Upload Installer
         uses: actions/upload-artifact@v4
         with:
           name: Animal-Care-Windows-Installer
-          path: dist/*.exe
+          path: |
+            dist/*.exe
+            dist/*.blockmap
           if-no-files-found: error
           retention-days: 30
